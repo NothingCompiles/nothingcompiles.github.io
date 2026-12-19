@@ -1,4 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
-body{
-    font-family: "VT323", monospace;
+@font-face {
+  font-family: 'VT323';
+  src: url('fonts/VT323-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  font-family: 'VT323', monospace;
 }
