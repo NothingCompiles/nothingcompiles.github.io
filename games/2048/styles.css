@@ -1,0 +1,235 @@
+/* 1. Load VGA (Body Font) */
+@font-face {
+  font-family: 'IBM VGA';
+  src: url('fonts/WebPlus_IBM_VGA_8x16.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* 2. Load CGA (Heading Font) */
+@font-face {
+  font-family: 'IBM CGA';
+  src: url('fonts/WebPlus_IBM_CGA.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --phosphor: #33ff33;
+  --phosphor-dim: #198019;
+  --bg-dark: #051405;
+  --bg-panel: #030c03;
+}
+
+/* 3. Apply VGA, Crisp Pixel Edges & CRT Glow to Body */
+body {
+  background-color: var(--bg-dark);
+  color: var(--phosphor);
+  font-family: 'IBM VGA', monospace;
+  font-size: 24px; /* Scaled down from 50px so DOS grids & 2048 fit cleanly */
+  line-height: 1.4;
+  image-rendering: pixelated;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  text-shadow: 
+    0 0 4px rgba(51, 255, 51, 0.85),
+    0 0 12px rgba(51, 255, 51, 0.4),
+    2px 0 1px rgba(0, 255, 180, 0.2),
+    -2px 0 1px rgba(180, 255, 0, 0.2); /* Subtle RGB chromatic aberration */
+  margin: 0;
+  padding: 24px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  border: 6px double var(--phosphor-dim); /* Classic DOS window frame */
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9);
+  animation: crt-flicker 0.15s infinite;
+}
+
+/* Inverted DOS Text Selection */
+::selection {
+  background: var(--phosphor);
+  color: var(--bg-dark);
+  text-shadow: none;
+}
+
+/* 4. Apply Chunky CGA to Headings */
+h1, h2, h3 {
+  font-family: 'IBM CGA', monospace;
+  font-weight: normal;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-bottom: 2px dashed var(--phosphor-dim);
+  padding-bottom: 8px;
+}
+
+h1 {
+  font-size: 36px;
+}
+
+/* 5. Scanlines, Curved CRT Glass & Vignette Overlay */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.35) 0px,
+      rgba(0, 0, 0, 0.35) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle,
+      rgba(51, 255, 51, 0.04) 55%,
+      rgba(0, 0, 0, 0.85) 100%
+    );
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.95);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes crt-flicker {
+  0% { opacity: 0.985; }
+  50% { opacity: 1; }
+  100% { opacity: 0.99; }
+}
+
+/* Blinking Cursor Class */
+.cursor::after {
+  content: "█";
+  margin-left: 4px;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* DOS Directory Listing */
+.dos-dir {
+  list-style: none;
+  padding: 12px;
+  margin: 1rem 0;
+  border: 2px solid var(--phosphor-dim);
+  background: var(--bg-panel);
+  display: grid;
+  grid-template-columns: max-content auto;
+  column-gap: 2ch;
+  row-gap: 0.5rem;
+}
+
+.dos-dir li {
+  display: contents;
+}
+
+.dos-dir a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dos-dir a:hover {
+  background-color: var(--phosphor);
+  color: var(--bg-dark);
+  text-shadow: none;
+}
+
+/* 6. Retro 2048 Game Styling */
+#game-2048 {
+  width: 380px;
+  margin: 32px auto;
+  padding: 16px;
+  border: 4px double var(--phosphor);
+  background: var(--bg-panel);
+  box-shadow: 0 0 18px rgba(51, 255, 51, 0.25);
+  text-align: center;
+}
+
+#game-2048 .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--phosphor-dim);
+  padding-bottom: 10px;
+}
+
+#game-2048 h1 {
+  margin: 0;
+  border: none;
+  padding: 0;
+  font-size: 28px;
+}
+
+#restart-btn {
+  background: var(--bg-dark);
+  color: var(--phosphor);
+  border: 2px solid var(--phosphor);
+  font-family: 'IBM VGA', monospace;
+  font-size: 18px;
+  padding: 4px 10px;
+  cursor: pointer;
+  text-shadow: inherit;
+}
+
+#restart-btn:hover {
+  background: var(--phosphor);
+  color: var(--bg-dark);
+  text-shadow: none;
+}
+
+#game-2048 .grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  background: #020802;
+  padding: 8px;
+  border: 2px solid var(--phosphor-dim);
+}
+
+#game-2048 .cell {
+  height: 76px;
+  background: #071b07;
+  border: 1px dashed var(--phosphor-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'IBM CGA', monospace;
+  font-size: 22px;
+  color: var(--phosphor);
+}
+
+/* Filled tiles get solid borders and stronger glow */
+#game-2048 .cell:not(:empty) {
+  border: 2px solid var(--phosphor);
+  background: #0c2b0c;
+  box-shadow: inset 0 0 10px rgba(51, 255, 51, 0.35);
+}
+
+#game-2048 .controls {
+  display: flex;
+  gap: 8px;
+}
+
+#restart-btn,
+#exit-btn {
+  background: var(--bg-dark);
+  color: var(--phosphor);
+  border: 2px solid var(--phosphor);
+  font-family: 'IBM VGA', monospace;
+  font-size: 18px;
+  padding: 4px 10px;
+  cursor: pointer;
+  text-shadow: inherit;
+}
+
+#restart-btn:hover,
+#exit-btn:hover {
+  background: var(--phosphor);
+  color: var(--bg-dark);
+  text-shadow: none;
+}
