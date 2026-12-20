@@ -32,8 +32,8 @@ Welcome to my corner of the web. I build small software tools and experiments.
 
 ---
 
-* **GITHUB** -> [https://github.com](https://github.com/NothingCompiles/)
-* **WEB** -> [nothingcompiles.github.io](https://nothingcompiles.github.io)
+* **GITHUB** -> [https://github.com/NothingCompiles/](https://github.com/NothingCompiles/)
+* **WEB** -> [https://nothingcompiles.github.io](https://nothingcompiles.github.io)
 
 ---
 
