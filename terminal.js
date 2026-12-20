@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const input = document.getElementById("cli-input");
+  const mirror = document.getElementById("cli-mirror");
   const log = document.getElementById("terminal-log");
   if (!input || !log) return;
 
@@ -13,7 +14,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const promptLabel = document.getElementById("prompt-label");
   if (promptLabel) promptLabel.textContent = currentDir;
 
-  // Focus input when clicking empty space (without breaking text selection or links)
+  // Sync block cursor mirror as user types
+  input.addEventListener("input", () => {
+    if (mirror) mirror.textContent = input.value;
+  });
+
+  // Focus input when clicking empty space (without breaking links or text selection)
   document.addEventListener("click", (e) => {
     if (e.target.tagName !== "A" && window.getSelection().toString() === "") {
       input.focus();
@@ -28,13 +34,6 @@ document.addEventListener("DOMContentLoaded", () => {
     window.scrollTo(0, document.body.scrollHeight);
   };
 
-  const mirror = document.getElementById("cli-mirror");
-
-  // Update the visual block cursor position as the user types
-  input.addEventListener("input", () => {
-    if (mirror) mirror.textContent = input.value;
-  });
-
   // Route map across directories
   const routes = {
     "projects": "/projects/",
@@ -43,6 +42,10 @@ document.addEventListener("DOMContentLoaded", () => {
     "games/": "/games/",
     "about": "/about/",
     "about.md": "/about/",
+    "misc": "/misc/",
+    "misc/": "/misc/",
+    "/misc": "/misc/",
+    "/misc/": "/misc/",
     "2048": "/games/2048/",
     "2048.exe": "/games/2048/",
     "minesweeper": "/games/minesweeper/",
@@ -52,9 +55,17 @@ document.addEventListener("DOMContentLoaded", () => {
     "eskalero-wuerfelpoker": "https://github.com",
     "..": "../",
     "\\": "/",
-    "/": "/",
-    "misc": "/misc/",
-    "misc/": "/misc/",
+    "/": "/"
+  };
+
+  const runGayExe = () => {
+    document.body.classList.toggle("gay-mode");
+    const isActive = document.body.classList.contains("gay-mode");
+    printLine(
+      isActive
+        ? "EXECUTING GAY.EXE... [FABULOUS MODE ENABLED — Run again to stop]"
+        : "TERMINATING GAY.EXE... [Monochrome phosphor restored]"
+    );
   };
 
   input.addEventListener("keydown", (e) => {
@@ -106,17 +117,24 @@ document.addEventListener("DOMContentLoaded", () => {
       case "type":
       case "run":
       case "start":
-        if (routes[arg]) {
+        if (arg === "gay" || arg === "gay.exe") {
+          runGayExe();
+        } else if (routes[arg]) {
           window.location.href = routes[arg];
         } else {
           printLine(`File not found: ${parts[1] || ""}`, true);
         }
         break;
 
+      case "gay":
+      case "gay.exe":
+        runGayExe();
+        break;
+
       case "compile":
       case "make":
       case "gcc":
-        printLine("Compiling project...", false);
+        printLine("Compiling project...");
         printLine("FATAL ERROR (0x000000): NothingCompiles. Everything is broken.", true);
         break;
 
@@ -133,25 +151,12 @@ document.addEventListener("DOMContentLoaded", () => {
         else printLine("Cannot exit root shell.");
         break;
 
-      case "gay":
-      case "gay.exe":
-        document.body.classList.toggle("gay-mode");
-        const isActive = document.body.classList.contains("gay-mode");
-        printLine(
-          isActive
-            ? "EXECUTING GAY.EXE... [FABULOUS MODE ENABLED — Run again to stop]"
-            : "TERMINATING GAY.EXE... [Monochrome phosphor restored]"
-        );
-        break;
-
       default:
-        // Allow typing executable/file names directly like in DOS (e.g., "2048.exe")
         if (routes[cmd]) {
           window.location.href = routes[cmd];
         } else {
           printLine(`Bad command or file name: '${parts[0]}'. Type HELP for commands.`, true);
         }
-    
     }
   });
 });
