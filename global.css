@@ -265,10 +265,6 @@ body.page-minesweeper {
   box-sizing: border-box;
 }
 
-body.page-minesweeper::after {
-  content: none;
-}
-
 #game-mines {
   width: 420px;
   margin: 32px auto;
