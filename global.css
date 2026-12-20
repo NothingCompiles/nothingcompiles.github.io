@@ -427,3 +427,102 @@ Markdown
     font-size: 0.85em; 
     vertical-align: baseline;
 }
+
+/* =========================================
+   6. DOS METADATA & INTERACTIVE TERMINAL
+   ========================================= */
+.dos-header,
+.dos-footer {
+  color: var(--phosphor-dim);
+  font-size: 0.65em;
+  margin: 0.5rem 0;
+}
+
+.dos-dir-meta {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  display: grid;
+  grid-template-columns: max-content max-content max-content auto;
+  column-gap: 2ch;
+  row-gap: 0.5rem;
+  align-items: baseline;
+}
+
+.dos-dir-meta li {
+  display: contents;
+}
+
+.dos-meta-date,
+.dos-meta-size,
+.dos-meta-desc {
+  color: var(--phosphor-dim);
+  font-size: 0.7em;
+}
+
+.dos-dir-meta a {
+  color: var(--phosphor);
+  text-decoration: none;
+}
+
+.dos-dir-meta a:hover {
+  background-color: var(--phosphor);
+  color: var(--bg-dark);
+  text-shadow: none;
+}
+
+/* Interactive Prompt */
+#terminal-log {
+  margin-top: 1rem;
+  font-size: 0.75em;
+  white-space: pre-wrap;
+}
+
+.terminal-error {
+  color: #ff5555;
+  text-shadow: 0 0 5px rgba(255, 85, 85, 0.7);
+}
+
+.prompt-line {
+  display: flex;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+#cli-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--phosphor);
+  font-family: 'IBM VGA', monospace;
+  font-size: inherit;
+  text-shadow: inherit;
+  caret-color: var(--phosphor);
+  flex: 1;
+  margin-left: 1ch;
+  width: 100%;
+}
+
+.cli-hint {
+  color: var(--phosphor-dim);
+  font-size: 0.55em;
+  margin-top: 0.5rem;
+}
+
+/* Hide timestamps & byte sizes on mobile so links don't wrap awkwardly */
+@media (max-width: 768px) {
+  body, pre {
+    font-size: 28px;
+    padding: 16px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  .dos-dir-meta {
+    grid-template-columns: max-content auto;
+  }
+  .dos-meta-date,
+  .dos-meta-size {
+    display: none;
+  }
+}
