@@ -34,21 +34,6 @@
   }
 }
 
-@keyframes scan-beam-sweep {
-  0% {
-    top: 0%;
-    opacity: 0.9;
-  }
-  95% {
-    top: 100%;
-    opacity: 0.9;
-  }
-  100% {
-    top: 100%;
-    opacity: 0;
-  }
-}
-
 /* =========================================
    2. DEFAULT TERMINAL PAGES (Home, Games, Projects)
    ========================================= */
@@ -72,21 +57,6 @@ body {
   min-height: 100vh;
   box-sizing: border-box;
   animation: line-scan-reveal 0.45s steps(24, end) forwards;
-}
-
-/* Glowing horizontal raster line sweeping down as text prints */
-body::before {
-  content: "";
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 100vw;
-  height: 4px;
-  background: var(--phosphor);
-  box-shadow: 0 0 12px var(--phosphor), 0 0 24px var(--phosphor);
-  pointer-events: none;
-  z-index: 10000;
-  animation: scan-beam-sweep 0.45s steps(24, end) forwards;
 }
 
 h1, h2, h3 {
