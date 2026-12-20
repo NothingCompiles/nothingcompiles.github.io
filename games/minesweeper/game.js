@@ -151,12 +151,21 @@ function render() {
 
 restartBtn.addEventListener("click", init);
 
-exitBtn.addEventListener("click", () => {
-  window.location.href = "../index.html";
-});
+console.log('Registering Escape listener...');
 
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape") window.location.href = "../index.html";
-});
+const goHome = () => {
+    console.log('Going home...');
+    window.location.href = '../index.html';
+};
+
+exitBtn.addEventListener('click', goHome);
+
+window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' || event.key === 'Esc' || event.keyCode === 27) {
+        event.preventDefault();
+        goHome();
+    }
+}, true);
+
 
 init();

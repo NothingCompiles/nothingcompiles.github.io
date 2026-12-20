@@ -91,7 +91,7 @@ console.log('Registering Escape listener...');
 
 const goHome = () => {
     console.log('Going home...');
-    window.location.href = '../index.html';
+    window.location.href = '../';
 };
 
 exitBtn.addEventListener('click', goHome);
