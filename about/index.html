@@ -5,47 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ABOUT.TXT</title>
     <link rel="stylesheet" href="../global.css">
-    <pre id="txt-output" style="white-space: pre-wrap; overflow-wrap: anywhere;">Loading...</pre>
-
-    <script>
-    const output = document.getElementById('txt-output');
-    const fileUrl = 'about.txt';
-
-    fetch(fileUrl, { cache: 'no-store' })
-        .then((response) => {
-        if (!response.ok) {
-            throw new Error(`Could not load ${fileUrl} (${response.status})`);
-        }
-        return response.text();
-        })
-        .then((text) => {
-        output.textContent = text;
-        })
-        .catch((err) => {
-        output.textContent = err.message;
-        });
-    </script>
-    <script>
-    document.addEventListener('keydown', (event) => {
-        if (
-        event.key === 'Escape' &&
-        !event.ctrlKey &&
-        !event.metaKey &&
-        !event.altKey &&
-        !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)
-        ) {
-        // Remove trailing slash (if any), then strip the last file/folder segment
-        const cleanPath = window.location.pathname.replace(/\/+$/, '');
-        const parentPath = cleanPath.substring(0, cleanPath.lastIndexOf('/') + 1) || '/';
-        window.location.href = parentPath;
-        }
-    });
-    </script>
-
 </head>
 <body>
+    <pre id="txt-output" style="white-space: pre-wrap; overflow-wrap: anywhere;">Loading...</pre>
+
     <ul>
-        <li><a href="../">PRESS ESC TO EXIT!</a></li>
+        <li><a id="exit-link" href="../">PRESS ESC TO EXIT!</a></li>
     </ul>
+
+    <script>
+        const output = document.getElementById('txt-output');
+        const fileUrl = 'about.txt';
+
+        fetch(fileUrl, { cache: 'no-store' })
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`Could not load ${fileUrl} (${response.status})`);
+                }
+                return response.text();
+            })
+            .then((text) => {
+                output.textContent = text;
+            })
+            .catch((err) => {
+                output.textContent = err.message;
+            });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                document.getElementById('exit-link').click();
+            }
+        });
+    </script>
 </body>
 </html>
