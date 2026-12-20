@@ -99,12 +99,12 @@ body::after {
   display: contents;
 }
 
-.dos-dir a {
+.dos-dir a, a {
   color: inherit;
   text-decoration: none;
 }
 
-.dos-dir a:hover {
+.dos-dir a:hover, a:hover {
   background-color: var(--phosphor);
   color: #050a05;
 }
