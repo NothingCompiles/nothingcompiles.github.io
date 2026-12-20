@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MINESWEEPER.EXE</title>
+  <link rel="stylesheet" href="../../global.css" />
+  <script src="game.js" defer></script>
+</head>
+<body class="page-minesweeper">
+  <div id="game-mines">
+    <div class="header">
+      <h1>MINESWEEPER</h1>
+      <div>Mines: <span id="mine-count">10</span></div>
+      <div class="controls">
+        <button id="restart-btn">New</button>
+        <button id="exit-btn">Exit</button>
+      </div>
+    </div>
+    <div id="status-bar" class="status-bar">L-CLICK: DIG | R-CLICK: FLAG</div>
+    <div id="mine-grid" class="mine-grid"></div>
+  </div>
+</body>
+</html>
