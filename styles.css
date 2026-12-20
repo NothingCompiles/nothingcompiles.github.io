@@ -1,14 +1,107 @@
+/* 1. Load VGA (Body Font) */
 @font-face {
-  font-family: 'VT323';
-  src: url('fonts/VT323-Regular.woff') format('woff');
+  font-family: 'IBM VGA';
+  src: url('fonts/WebPlus_IBM_VGA_8x16.woff') format('woff');
   font-weight: normal;
   font-style: normal;
 }
 
-body {
-  font-family: 'VT323', monospace;
+/* 2. Load CGA (Heading Font) */
+@font-face {
+  font-family: 'IBM CGA';
+  src: url('fonts/WebPlus_IBM_CGA.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
 }
 
-h1{
-    font-size: 50px;
+/* 3. Apply VGA & CRT Glow to Body */
+body {
+  background-color: #051405;
+  color: #33ff33;
+  font-family: 'IBM VGA', monospace;
+  font-size: 50px;
+  line-height: 1.4;
+  text-shadow: 0 0 5px rgba(51, 255, 51, 0.7), 
+               0 0 12px rgba(51, 255, 51, 0.3);
+  margin: 0;
+  padding: 24px;
 }
+
+/* 4. Apply Chunky CGA to Headings */
+h1, h2, h3 {
+  font-family: 'IBM CGA', monospace;
+  font-weight: normal; /* Prevents browser faux-bolding from blurring pixel edges */
+  letter-spacing: 2px;
+}
+
+h1 {
+  font-size: 40px;
+}
+
+/* 5. Scanlines & Vignette Overlay */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.25) 0px,
+      rgba(0, 0, 0, 0.25) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle,
+      rgba(0, 0, 0, 0) 65%,
+      rgba(0, 0, 0, 0.65) 100%
+    );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Blinking Cursor Class */
+.cursor::after {
+  content: "█"; /* Change to "_" for a classic DOS underscore cursor */
+  margin-left: 4px;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Remove default bullets and left padding */
+ul.dos-dir {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 20px;
+}
+
+/* Space out each directory line */
+ul.dos-dir li {
+  margin-bottom: 8px;
+}
+
+/* Style links like selectable DOS menu items */
+ul.dos-dir a {
+  color: #33ff33;
+  text-decoration: none;
+  padding: 2px 6px;
+}
+
+/* Classic inverse-video highlight on hover */
+ul.dos-dir a:hover {
+  background-color: #33ff33;
+  color: #051405;
+  text-shadow: none; /* Keeps text sharp against the solid highlight bar */
+}
+
