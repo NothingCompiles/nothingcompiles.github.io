@@ -25,8 +25,22 @@
         output.textContent = err.message;
         });
     </script>
+    <script>
+    document.addEventListener('keydown', (event) => {
+        // Ignore if user is typing in an input or holding modifier keys
+        if (
+        event.key === 'Escape' &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.altKey &&
+        !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)
+        ) {
+        window.location.href = '../';
+        }
+    });
+    </script>
 </head>
 <body>
-
+    <p>PRESS ESC TO EXIT!</p>
 </body>
 </html>
