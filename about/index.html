@@ -27,7 +27,6 @@
     </script>
     <script>
     document.addEventListener('keydown', (event) => {
-        // Ignore if user is typing in an input or holding modifier keys
         if (
         event.key === 'Escape' &&
         !event.ctrlKey &&
@@ -35,12 +34,18 @@
         !event.altKey &&
         !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)
         ) {
-        window.location.href = '../../';
+        // Remove trailing slash (if any), then strip the last file/folder segment
+        const cleanPath = window.location.pathname.replace(/\/+$/, '');
+        const parentPath = cleanPath.substring(0, cleanPath.lastIndexOf('/') + 1) || '/';
+        window.location.href = parentPath;
         }
     });
     </script>
+
 </head>
 <body>
-    <a href="../">PRESS ESC TO EXIT!</a>
+    <ul>
+        <li><a href="../">PRESS ESC TO EXIT!</a></li>
+    </ul>
 </body>
 </html>
