@@ -23,6 +23,22 @@
 }
 
 /* =========================================
+   CRT SCANLINE REVEAL ANIMATION (All Pages)
+   ========================================= */
+body {
+  animation: crt-scanline-load 0.75s steps(35, end) forwards;
+}
+
+@keyframes crt-scanline-load {
+  0% {
+    clip-path: inset(0 0 100% 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* =========================================
    2. DEFAULT TERMINAL PAGES (Home, Games, Projects)
    ========================================= */
 body, pre {
@@ -148,6 +164,9 @@ body.page-2048 {
   border: 6px double var(--phosphor-dim);
   box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9);
   animation: crt-flicker 0.15s infinite;
+  animation: 
+    crt-scanline-load 0.75s steps(35, end) forwards,
+    crt-flicker 0.15s infinite 0.75s;
 }
 
 body.page-2048::selection {
