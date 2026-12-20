@@ -3,10 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About</title>
+    <title>ABOUT.TXT</title>
     <link rel="stylesheet" href="../global.css">
+    <pre id="txt-output" style="white-space: pre-wrap; overflow-wrap: anywhere;">Loading...</pre>
+
+    <script>
+    const output = document.getElementById('txt-output');
+    const fileUrl = 'about.txt';
+
+    fetch(fileUrl, { cache: 'no-store' })
+        .then((response) => {
+        if (!response.ok) {
+            throw new Error(`Could not load ${fileUrl} (${response.status})`);
+        }
+        return response.text();
+        })
+        .then((text) => {
+        output.textContent = text;
+        })
+        .catch((err) => {
+        output.textContent = err.message;
+        });
+    </script>
 </head>
 <body>
-    
+
 </body>
 </html>
