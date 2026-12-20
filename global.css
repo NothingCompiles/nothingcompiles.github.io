@@ -352,15 +352,16 @@ body.page-minesweeper {
 Markdown
 */
 /* Force consistent retro font & sizing inside Markdown */
+/* Inherit your exact body font-family and font-size */
 #md-output h1,
 #md-output h2,
 #md-output h3,
 #md-output p,
 #md-output li,
 #md-output code {
-    font-family: 'WebPlus_IBM_VGA_8x16', monospace; /* Match your body font name */
-    font-size: 1rem;
-    line-height: 1.5;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
 }
 
 /* Keep headings bold/bright without blowing up their size */
