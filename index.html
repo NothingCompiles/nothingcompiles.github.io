@@ -3,53 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NothingCompiles Home</title>
-  <link rel="stylesheet" href="/global.css" />
+  <title>WELCOME TO NOTHINGCOMPILES</title>
+  <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <h1>NothingCompiles' GitHub page</h1>
+  <div class="container">
+    <div class="banner">
+      <h1>NOTHINGCOMPILES.GITHUB.IO</h1>
+      <div>100% PURE UNFILTERED GARBO SINCE 2026</div>
+    </div>
 
-  <div class="dos-header">
-    Volume in drive C is NOTHINGCOMPILES<br />
-    Directory of C:\
-  </div>
+    <marquee scrollamount="7">
+      *** WELCOME TO THE ZONE *** WARNING: CODE MAY CONTAIN TRACE AMOUNTS OF BUGS *** PLAY 2048 &amp; MINESWEEPER FOR FREE ***
+    </marquee>
 
-  <ul class="dos-dir-meta">
-    <li>
-      <span class="dos-meta-date">12-20-2026  05:24p</span>
-      <span class="dos-meta-size">&lt;DIR&gt;</span>
-      <a href="/projects/">PROJECTS&lt;DIR&gt;</a>
-      <span class="dos-meta-desc">// tools &amp; experiments</span>
-    </li>
-    <li>
-      <span class="dos-meta-date">12-20-2026  05:24p</span>
-      <span class="dos-meta-size">&lt;DIR&gt;</span>
-      <a href="/games/">GAMES&lt;DIR&gt;</a>
-      <span class="dos-meta-desc">// playable .EXE ports</span>
-    </li>
-    <li>
-      <span class="dos-meta-date">12-20-2026  05:24p</span>
-      <span class="dos-meta-size">858 B</span>
-      <a href="/about/">ABOUT.MD</a>
-      <span class="dos-meta-desc">// bio, status &amp; links</span>
-    </li>
-  </ul>
+    <div class="hub-grid">
+      <a href="/projects/" class="hub-card">
+        <h2>THE CODE LAB</h2>
+        <p>Check out GlyphShift &amp; Eskalero-Wuerfelpoker!</p>
+      </a>
 
-  <div class="dos-footer">
-    1 File(s)            858 bytes<br />
-    2 Dir(s)     640,000 bytes free
-  </div>
+      <a href="/games/" class="hub-card">
+        <h2>THE ARCADE</h2>
+        <p>Play 2048 &amp; Minesweeper right in your browser!</p>
+      </a>
 
-  <div id="terminal-log"></div>
-  <div class="prompt-line">
-    <span id="prompt-label">C:\&gt;</span>
-    <div class="cli-wrapper">
-      <span id="cli-mirror"></span><span class="cursor"></span>
-      <input type="text" id="cli-input" autocomplete="off" spellcheck="false" autofocus aria-label="DOS Command Input" />
+      <a href="/about/" class="hub-card">
+        <h2>WHO IS THIS GUY?</h2>
+        <p>Read ABOUT.MD, find my GitHub &amp; stalk my links!</p>
+      </a>
+    </div>
+
+    <div class="compiler-box">
+      <div><strong>ONLINE COMPILER SIMULATOR v0.1</strong></div>
+      <p id="compile-status">Status: Ready to build your hopes and dreams.</p>
+      <button class="retro-btn" onclick="tryCompile()">[ COMPILE CODE ]</button>
+    </div>
+
+    <div class="footer">
+      <p>VISITOR COUNTER: <strong>001337</strong> | BEST VIEWED ON A CRT MONITOR</p>
+      <!-- Hidden secret link to /misc/ -->
+      <a href="/misc/" class="secret-pixel" title="do not click">💾</a>
     </div>
   </div>
-  <div class="cli-hint">SYSTEM READY — Click a file or type HELP for commands</div>
 
-  <script src="/terminal.js"></script>
+  <script>
+    const errors = [
+      "FATAL ERROR: Missing semicolon on line 1 (there is only 1 line).",
+      "BUILD FAILED: Compiler went on a coffee break.",
+      "ERROR 418: I am a teapot, not a C++ compiler.",
+      "SEGMENTATION FAULT: You looked at the pointer wrong.",
+      "SUCCESS! ...Just kidding. 99 errors, 0 warnings."
+    ];
+    function tryCompile() {
+      const pick = errors[Math.floor(Math.random() * errors.length)];
+      document.getElementById("compile-status").textContent = pick;
+    }
+  </script>
 </body>
 </html>
