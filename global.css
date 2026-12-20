@@ -422,6 +422,6 @@ Markdown
 /* Use the thicker CGA bitmap font for **bold** Markdown text */
 #md-output strong,
 #md-output b {
-    font-family: 'WebPlus_IBM_CGA', monospace; /* Match your @font-face name */
+    font-family: 'IBM CGA', monospace; /* Match your @font-face name */
     font-weight: normal; /* Prevents browser from smearing the bitmap pixels */
 }
