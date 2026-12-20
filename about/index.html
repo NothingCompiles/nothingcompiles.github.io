@@ -15,6 +15,7 @@
 
     <script>
         const output = document.getElementById('txt-output');
+        const exitLink = document.getElementById('exit-link');
         const fileUrl = 'about.txt';
 
         fetch(fileUrl, { cache: 'no-store' })
@@ -31,12 +32,12 @@
                 output.textContent = err.message;
             });
 
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') {
+        window.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' || event.key === 'Esc' || event.keyCode === 27) {
                 event.preventDefault();
-                document.getElementById('exit-link').click();
+                window.location.href = exitLink.href;
             }
-        });
+        }, true);
     </script>
 </body>
 </html>
