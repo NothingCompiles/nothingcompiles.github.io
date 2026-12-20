@@ -29,11 +29,8 @@
   0% {
     clip-path: inset(0 0 100% 0);
   }
-  99% {
-    clip-path: inset(0 0 0% 0);
-  }
   100% {
-    clip-path: none;
+    clip-path: inset(0 0 0% 0);
   }
 }
 
@@ -62,11 +59,15 @@ body {
   animation: line-scan-reveal 0.45s steps(24, end) forwards;
 }
 
-/* Re-triggers the line scan cleanly if <pre> is populated asynchronously */
-pre:not(:empty) {
-  animation: line-scan-reveal 0.45s steps(24, end) forwards;
+h1, h2, h3 {
+  font-family: 'IBM CGA', monospace;
+  font-weight: normal; /* Prevents browser faux-bolding from blurring pixel edges */
+  letter-spacing: 2px;
 }
 
+h1 {
+  font-size: 40px;
+}
 
 /* Scanlines & Vignette Overlay (Default Pages) */
 body::after {
