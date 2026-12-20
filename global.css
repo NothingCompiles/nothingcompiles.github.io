@@ -346,3 +346,58 @@ body.page-minesweeper {
   color: var(--bg-dark);
   text-shadow: none;
 }
+
+
+/*
+Markdown
+*/
+/* Force consistent retro font & sizing inside Markdown */
+#md-output h1,
+#md-output h2,
+#md-output h3,
+#md-output p,
+#md-output li,
+#md-output code {
+    font-family: 'WebPlus_IBM_VGA_8x16', monospace; /* Match your body font name */
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Keep headings bold/bright without blowing up their size */
+#md-output h1,
+#md-output h2 {
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0.75rem 0;
+}
+
+/* Fix the default purple/blue link colors */
+#md-output a {
+    color: #00ff41;
+    text-decoration: underline;
+}
+
+#md-output a:hover {
+    background-color: #00ff41;
+    color: #000000;
+    text-shadow: none;
+}
+
+/* Style horizontal rules to look like clean CRT dividers */
+#md-output hr {
+    border: none;
+    border-top: 2px dashed #00ff41;
+    opacity: 0.6;
+    margin: 1rem 0;
+}
+
+/* Replace round HTML bullets with DOS-style dashes */
+#md-output ul {
+    list-style: none;
+    padding-left: 1rem;
+}
+
+#md-output li::before {
+    content: "- ";
+}
