@@ -526,3 +526,21 @@ Markdown
     display: none;
   }
 }
+
+/* =========================================
+   7. GAY.EXE EASTER EGG OVERRIDE
+   ========================================= */
+body.gay-mode {
+  animation: rainbow-crt 2s linear infinite;
+}
+
+@keyframes rainbow-crt {
+  0%   { color: #ff3333; text-shadow: 0 0 8px #ff3333; }
+  17%  { color: #ff9933; text-shadow: 0 0 8px #ff9933; }
+  33%  { color: #ffff33; text-shadow: 0 0 8px #ffff33; }
+  50%  { color: #33ff33; text-shadow: 0 0 8px #33ff33; }
+  67%  { color: #3399ff; text-shadow: 0 0 8px #3399ff; }
+  83%  { color: #cc33ff; text-shadow: 0 0 8px #cc33ff; }
+  100% { color: #ff3333; text-shadow: 0 0 8px #ff3333; }
+}
+

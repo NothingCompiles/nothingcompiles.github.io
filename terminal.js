@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentDir = "C:\\>";
   if (path.includes("/projects")) currentDir = "C:\\PROJECTS>";
   else if (path.includes("/games")) currentDir = "C:\\GAMES>";
+  else if (path.includes("/misc")) currentDir = "C:\\MISC>";
 
   const promptLabel = document.getElementById("prompt-label");
   if (promptLabel) promptLabel.textContent = currentDir;
@@ -44,7 +45,9 @@ document.addEventListener("DOMContentLoaded", () => {
     "eskalero-wuerfelpoker": "https://github.com",
     "..": "../",
     "\\": "/",
-    "/": "/"
+    "/": "/",
+    "misc": "/misc/",
+    "misc/": "/misc/",
   };
 
   input.addEventListener("keydown", (e) => {
@@ -122,6 +125,17 @@ document.addEventListener("DOMContentLoaded", () => {
         else printLine("Cannot exit root shell.");
         break;
 
+      case "gay":
+      case "gay.exe":
+        document.body.classList.toggle("gay-mode");
+        const isActive = document.body.classList.contains("gay-mode");
+        printLine(
+          isActive
+            ? "EXECUTING GAY.EXE... [FABULOUS MODE ENABLED — Run again to stop]"
+            : "TERMINATING GAY.EXE... [Monochrome phosphor restored]"
+        );
+        break;
+
       default:
         // Allow typing executable/file names directly like in DOS (e.g., "2048.exe")
         if (routes[cmd]) {
@@ -129,6 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
           printLine(`Bad command or file name: '${parts[0]}'. Type HELP for commands.`, true);
         }
+    
     }
   });
 });
