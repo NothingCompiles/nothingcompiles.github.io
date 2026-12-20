@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MINES.EXE</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="games.js" defer></script>
+</head>
+<body>
+  <div id="game-mines">
+    <div class="header">
+      <h1>MINES.EXE</h1>
+      <div>Mines: <span id="mine-count">10</span></div>
+      <div class="controls">
+        <button id="restart-btn">New</button>
+        <button id="exit-btn">Exit</button>
+      </div>
+    </div>
+    <div id="status-bar" class="status-bar">L-CLICK: DIG | R-CLICK: FLAG</div>
+    <div id="mine-grid" class="mine-grid"></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+/* 7. Retro Minesweeper Styling */
+#game-mines {
+  width: 420px;
+  margin: 32px auto;
+  padding: 16px;
+  border: 4px double var(--phosphor);
+  background: var(--bg-panel);
+  box-shadow: 0 0 18px rgba(51, 255, 51, 0.25);
+  text-align: center;
+  user-select: none;
+}
+
+#game-mines .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  border-bottom: 2px solid var(--phosphor-dim);
+  padding-bottom: 10px;
+}
+
+#game-mines h1 {
+  margin: 0;
+  border: none;
+  padding: 0;
+  font-size: 24px;
+}
+
+#game-mines .controls {
+  display: flex;
+  gap: 8px;
+}
+
+.status-bar {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: var(--phosphor);
+  letter-spacing: 1px;
+}
+
+.mine-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+  background: #020802;
+  padding: 8px;
+  border: 2px solid var(--phosphor-dim);
+}
+
+.mine-cell {
+  height: 38px;
+  background: #0c2b0c;
+  border: 2px outset var(--phosphor);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'IBM CGA', monospace;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.mine-cell:hover:not(.revealed) {
+  background: #144214;
+}
+
+.mine-cell.revealed {
+  background: #051405;
+  border: 1px dashed var(--phosphor-dim);
+  cursor: default;
+}
+
+.mine-cell.flagged {
+  background: var(--phosphor);
+  color: var(--bg-dark);
+  text-shadow: none;
+}
+
+.mine-cell.boom {
+  background: var(--phosphor);
+  color: var(--bg-dark);
+  border: 2px solid var(--phosphor);
+  text-shadow: none;
+}
