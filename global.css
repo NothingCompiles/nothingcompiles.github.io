@@ -402,3 +402,26 @@ Markdown
 #md-output li::before {
     content: "- ";
 }
+
+/* Scale headings relative to body size */
+#md-output h1 {
+    font-size: 1.5em;
+    margin: 0.75em 0;
+}
+
+#md-output h2 {
+    font-size: 1.25em;
+    margin: 0.65em 0;
+}
+
+#md-output h3 {
+    font-size: 1.1em;
+    margin: 0.5em 0;
+}
+
+/* CRT-authentic bold styling for **bold** Markdown text */
+#md-output strong,
+#md-output b {
+    color: #80ff9e; /* Brighter phosphor highlight */
+    text-shadow: 1px 0 0 currentColor, 0 0 8px rgba(0, 255, 65, 0.8);
+}

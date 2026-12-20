@@ -24,7 +24,7 @@ Welcome to my corner of the web. I build small software tools and experiments.
 ---
 
 * **`C:\PROJECTS`** -> Personal coding projects, including **GlyphShift** and **Eskalero-Wuerfelpoker**.
-* **`C:\GAMES`** -> Playable browser ports of [`2048.EXE`](../games/2048/) and [`MINESWEEPER.EXE`](../games/minesweeper/) built from scratch in vanilla JS.
+* **`C:\GAMES`** -> Playable browser ports of [`2048.EXE`](../games/2048/) and [`MINESWEEPER.EXE`](../games/minesweeper/)
 
 ---
 
