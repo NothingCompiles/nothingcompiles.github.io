@@ -23,24 +23,8 @@
 }
 
 /* =========================================
-   1B. LINE-BY-LINE TERMINAL SCAN EFFECT
-   ========================================= */
-@keyframes line-scan-reveal {
-  0% {
-    clip-path: inset(0 0 100% 0);
-  }
-  100% {
-    clip-path: inset(0 0 0% 0);
-  }
-}
-
-/* =========================================
    2. DEFAULT TERMINAL PAGES (Home, Games, Projects)
    ========================================= */
-html {
-  background-color: var(--bg-dark);
-}
-
 body, pre {
   background-color: var(--bg-dark);
   color: var(--phosphor);
@@ -51,12 +35,6 @@ body, pre {
                0 0 12px rgba(51, 255, 51, 0.3);
   margin: 0;
   padding: 24px;
-}
-
-body {
-  min-height: 100vh;
-  box-sizing: border-box;
-  animation: line-scan-reveal 0.45s steps(24, end) forwards;
 }
 
 h1, h2, h3 {
@@ -169,8 +147,7 @@ body.page-2048 {
   box-sizing: border-box;
   border: 6px double var(--phosphor-dim);
   box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9);
-  animation: line-scan-reveal 0.45s steps(24, end) forwards,
-             crt-flicker 0.15s infinite 0.45s;
+  animation: crt-flicker 0.15s infinite;
 }
 
 body.page-2048::selection {
