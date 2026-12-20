@@ -544,3 +544,65 @@ body.gay-mode {
   100% { color: #ff3333; text-shadow: 0 0 8px #ff3333; }
 }
 
+/* =========================================
+   CRISP BITMAP METADATA OVERRIDE
+   ========================================= */
+.dos-header,
+.dos-footer,
+.dos-meta-date,
+.dos-meta-size,
+.dos-meta-desc {
+  font-size: 32px; /* Exact 2x multiple of 16px IBM VGA font */
+  line-height: 1.2;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  text-shadow: 0 0 3px rgba(51, 255, 51, 0.55); /* Tighter glow so small pixels stay sharp */
+}
+
+.cli-hint {
+  font-size: 24px;
+  -webkit-font-smoothing: none;
+  text-shadow: 0 0 3px rgba(51, 255, 51, 0.55);
+}
+
+@media (max-width: 768px) {
+  .dos-header,
+  .dos-footer,
+  .dos-meta-desc,
+  .cli-hint {
+    font-size: 16px; /* Exact 1x native size of IBM VGA font */
+  }
+}
+
+/* =========================================
+   RETRO BLOCK CURSOR INPUT
+   ========================================= */
+.cli-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 1;
+  margin-left: 1ch;
+  min-height: 1.4em;
+}
+
+#cli-mirror {
+  white-space: pre;
+}
+
+#cli-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: transparent;
+  caret-color: transparent; /* Hides the thin browser line caret */
+  font-family: 'IBM VGA', monospace;
+  font-size: inherit;
+  padding: 0;
+  margin: 0;
+}
+

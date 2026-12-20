@@ -41,10 +41,12 @@
   </div>
 
   <div id="terminal-log"></div>
-
   <div class="prompt-line">
     <span id="prompt-label">C:\&gt;</span>
-    <input type="text" id="cli-input" autocomplete="off" spellcheck="false" autofocus aria-label="DOS Command Input" />
+    <div class="cli-wrapper">
+      <span id="cli-mirror"></span><span class="cursor"></span>
+      <input type="text" id="cli-input" autocomplete="off" spellcheck="false" autofocus aria-label="DOS Command Input" />
+    </div>
   </div>
   <div class="cli-hint">SYSTEM READY — Click a file or type HELP for commands</div>
 

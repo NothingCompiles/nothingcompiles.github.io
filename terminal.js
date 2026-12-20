@@ -28,6 +28,13 @@ document.addEventListener("DOMContentLoaded", () => {
     window.scrollTo(0, document.body.scrollHeight);
   };
 
+  const mirror = document.getElementById("cli-mirror");
+
+  // Update the visual block cursor position as the user types
+  input.addEventListener("input", () => {
+    if (mirror) mirror.textContent = input.value;
+  });
+
   // Route map across directories
   const routes = {
     "projects": "/projects/",
@@ -54,6 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key !== "Enter") return;
     const raw = input.value.trim();
     input.value = "";
+    if (mirror) mirror.textContent = "";
     if (!raw) return;
 
     printLine(`${currentDir} ${raw}`);
