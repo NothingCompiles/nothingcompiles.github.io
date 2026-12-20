@@ -25,7 +25,7 @@
 /* =========================================
    2. DEFAULT TERMINAL PAGES (Home, Games, Projects)
    ========================================= */
-body {
+body, pre {
   background-color: var(--bg-dark);
   color: var(--phosphor);
   font-family: 'IBM VGA', monospace;
