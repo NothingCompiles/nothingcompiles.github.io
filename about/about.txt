@@ -10,9 +10,8 @@
 ------------------------------------------------------------------------
   [01] WHO AM I?
 ------------------------------------------------------------------------
-  Welcome to my corner of the web. I build small software tools,
-  experiments, and classic browser games—styled after the green-phosphor
-  terminals and early PC interfaces that got me into computing.
+  Welcome to my corner of the web. I build small software tools and
+  experiments.
 
 ------------------------------------------------------------------------
   [02] WHAT'S ON THIS DRIVE?
