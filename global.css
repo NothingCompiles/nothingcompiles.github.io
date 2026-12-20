@@ -578,13 +578,21 @@ body.gay-mode {
    RETRO BLOCK CURSOR INPUT
    ========================================= */
 .cli-wrapper {
-  position: relative;
+  position: relative; /* <-- CRITICAL: keeps #cli-input inside the prompt line! */
   display: inline-flex;
   align-items: center;
   flex: 1;
   margin-left: 1ch;
   min-height: 1.4em;
 }
+
+.dos-dir-meta a {
+  position: relative;
+  z-index: 2; /* Ensures links are always clickable */
+  color: var(--phosphor);
+  text-decoration: none;
+}
+
 
 #cli-mirror {
   white-space: pre;
