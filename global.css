@@ -424,4 +424,6 @@ Markdown
 #md-output b {
     font-family: 'IBM CGA', monospace; /* Match your @font-face name */
     font-weight: normal; /* Prevents browser from smearing the bitmap pixels */
+    font-size: 0.85em; 
+    vertical-align: baseline;
 }
