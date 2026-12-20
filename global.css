@@ -23,48 +23,15 @@
 }
 
 /* =========================================
-   CRT SCANLINE REVEAL ANIMATION (All Pages)
+   2. FULL-SCREEN CRT BASE & SCANLINE OVERLAY
    ========================================= */
-body {
-  animation: crt-scanline-load 0.75s steps(35, end) forwards;
-}
-
-@keyframes crt-scanline-load {
-  0% {
-    clip-path: inset(0 0 100% 0);
-  }
-  100% {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-/* =========================================
-   2. DEFAULT TERMINAL PAGES (Home, Games, Projects)
-   ========================================= */
-body, pre {
+html {
   background-color: var(--bg-dark);
-  color: var(--phosphor);
-  font-family: 'IBM VGA', monospace;
-  font-size: 50px;
-  line-height: 1.4;
-  text-shadow: 0 0 5px rgba(51, 255, 51, 0.7), 
-               0 0 12px rgba(51, 255, 51, 0.3);
-  margin: 0;
-  padding: 24px;
+  min-height: 100%;
 }
 
-h1, h2, h3 {
-  font-family: 'IBM CGA', monospace;
-  font-weight: normal; /* Prevents browser faux-bolding from blurring pixel edges */
-  letter-spacing: 2px;
-}
-
-h1 {
-  font-size: 40px;
-}
-
-/* Scanlines & Vignette Overlay (Default Pages) */
-body::after {
+/* Scanlines & Vignette Overlay (Stays full-screen during load) */
+html::after {
   content: "";
   position: fixed;
   top: 0;
@@ -86,6 +53,43 @@ body::after {
     );
   pointer-events: none;
   z-index: 9999;
+}
+
+/* =========================================
+   3. DEFAULT TERMINAL PAGES (Home, Games, Projects)
+   ========================================= */
+body {
+  background-color: transparent;
+  color: var(--phosphor);
+  font-family: 'IBM VGA', monospace;
+  font-size: 50px;
+  line-height: 1.4;
+  text-shadow: 0 0 5px rgba(51, 255, 51, 0.7), 
+               0 0 12px rgba(51, 255, 51, 0.3);
+  margin: 0;
+  padding: 24px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  animation: crt-scanline-load 0.75s steps(35, end) forwards;
+}
+
+@keyframes crt-scanline-load {
+  0% {
+    clip-path: inset(0 0 100% 0);
+  }
+  100% {
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+h1, h2, h3 {
+  font-family: 'IBM CGA', monospace;
+  font-weight: normal; /* Prevents browser faux-bolding from blurring pixel edges */
+  letter-spacing: 2px;
+}
+
+h1 {
+  font-size: 40px;
 }
 
 /* Blinking Cursor Class */
@@ -126,7 +130,7 @@ body::after {
 }
 
 /* =========================================
-   3. SHARED GAME CONTROLS (2048 & Minesweeper)
+   4. SHARED GAME CONTROLS (2048 & Minesweeper)
    ========================================= */
 #restart-btn,
 #exit-btn {
@@ -147,8 +151,25 @@ body::after {
 }
 
 /* =========================================
-   4. PAGE OVERRIDES: 2048.EXE
+   5. PAGE OVERRIDES: 2048.EXE
    ========================================= */
+html:has(body.page-2048)::after {
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.35) 0px,
+      rgba(0, 0, 0, 0.35) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle,
+      rgba(51, 255, 51, 0.04) 55%,
+      rgba(0, 0, 0, 0.85) 100%
+    );
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.95);
+}
+
 body.page-2048 {
   font-size: 24px;
   image-rendering: pixelated;
@@ -159,11 +180,8 @@ body.page-2048 {
     0 0 12px rgba(51, 255, 51, 0.4),
     2px 0 1px rgba(0, 255, 180, 0.2),
     -2px 0 1px rgba(180, 255, 0, 0.2);
-  min-height: 100vh;
-  box-sizing: border-box;
   border: 6px double var(--phosphor-dim);
   box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9);
-  animation: crt-flicker 0.15s infinite;
   animation: 
     crt-scanline-load 0.75s steps(35, end) forwards,
     crt-flicker 0.15s infinite 0.75s;
@@ -185,23 +203,6 @@ body.page-2048 h3 {
 
 body.page-2048 h1 {
   font-size: 36px;
-}
-
-body.page-2048::after {
-  background: 
-    repeating-linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0.35) 0px,
-      rgba(0, 0, 0, 0.35) 1px,
-      transparent 1px,
-      transparent 3px
-    ),
-    radial-gradient(
-      circle,
-      rgba(51, 255, 51, 0.04) 55%,
-      rgba(0, 0, 0, 0.85) 100%
-    );
-  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.95);
 }
 
 @keyframes crt-flicker {
@@ -274,14 +275,12 @@ body.page-2048::after {
 }
 
 /* =========================================
-   5. PAGE OVERRIDES: MINESWEEPER.EXE
+   6. PAGE OVERRIDES: MINESWEEPER.EXE
    ========================================= */
 body.page-minesweeper {
-  font-size: initial;
+  font-size: 16px;
   line-height: normal;
   text-shadow: 0 0 5px rgba(51, 255, 51, 0.75);
-  min-height: 100vh;
-  box-sizing: border-box;
 }
 
 #game-mines {
@@ -307,6 +306,7 @@ body.page-minesweeper {
 #game-mines h1 {
   margin: 0;
   font-size: 20px;
+  letter-spacing: normal;
 }
 
 #game-mines .controls {
