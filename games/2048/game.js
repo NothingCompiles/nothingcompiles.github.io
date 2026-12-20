@@ -87,12 +87,13 @@ init();
 
 const exitBtn = document.getElementById("exit-btn");
 
-exitBtn.addEventListener("click", () => {
-  window.location.href = "../index.html"; 
+exitBtn.addEventListener('click', () => {
+    window.location.href = '../index.html';
 });
+
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    event.preventDefault();
-    document.getElementById('exitBtn').click();
-  }
+    if (event.key === 'Escape') {
+        event.preventDefault();
+        document.getElementById('exitBtn').click();
+    }
 });
