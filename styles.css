@@ -79,29 +79,26 @@ body::after {
   }
 }
 
-/* Remove default bullets and left padding */
-ul.dos-dir {
-  list-style: none;
-  padding-left: 0;
-  margin-top: 20px;
+.dos-dir {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+    display: grid;
+    grid-template-columns: max-content auto;
+    column-gap: 2ch;
+    row-gap: 0.5rem;
 }
 
-/* Space out each directory line */
-ul.dos-dir li {
-  margin-bottom: 8px;
+.dos-dir li {
+    display: contents;
 }
 
-/* Style links like selectable DOS menu items */
-ul.dos-dir a {
-  color: #33ff33;
-  text-decoration: none;
-  padding: 2px 6px;
+.dos-dir a {
+    color: inherit;
+    text-decoration: none;
 }
 
-/* Classic inverse-video highlight on hover */
-ul.dos-dir a:hover {
-  background-color: #33ff33;
-  color: #051405;
-  text-shadow: none; /* Keeps text sharp against the solid highlight bar */
+.dos-dir a:hover {
+    background-color: #33ff33;
+    color: #050a05;
 }
-
