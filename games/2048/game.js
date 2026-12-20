@@ -87,7 +87,10 @@ init();
 
 const exitBtn = document.getElementById("exit-btn");
 
+console.log('Registering Escape listener...');
+
 const goHome = () => {
+    console.log('Going home...');
     window.location.href = '../index.html';
 };
 
@@ -99,3 +102,4 @@ window.addEventListener('keydown', (event) => {
         goHome();
     }
 }, true);
+
