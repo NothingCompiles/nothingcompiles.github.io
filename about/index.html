@@ -3,20 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ABOUT.TXT</title>
+    <title>ABOUT.MD</title>
     <link rel="stylesheet" href="../global.css">
+    <script src="https://jsdelivr.net"></script>
 </head>
 <body>
-    <pre id="txt-output" style="white-space: pre-wrap; overflow-wrap: anywhere;">Loading...</pre>
+    <div id="md-output">Loading...</div>
 
     <ul class="dos-dir">
         <li><a id="exit-link" href="../">PRESS ESC TO EXIT!</a></li>
     </ul>
 
     <script>
-        const output = document.getElementById('txt-output');
+        const output = document.getElementById('md-output');
         const exitLink = document.getElementById('exit-link');
-        const fileUrl = 'about.txt';
+        const fileUrl = 'about.md';
 
         fetch(fileUrl, { cache: 'no-store' })
             .then((response) => {
@@ -25,8 +26,8 @@
                 }
                 return response.text();
             })
-            .then((text) => {
-                output.textContent = text;
+            .then((markdown) => {
+                output.innerHTML = marked.parse(markdown);
             })
             .catch((err) => {
                 output.textContent = err.message;
