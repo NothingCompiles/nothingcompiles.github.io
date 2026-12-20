@@ -90,3 +90,9 @@ const exitBtn = document.getElementById("exit-btn");
 exitBtn.addEventListener("click", () => {
   window.location.href = "../"; 
 });
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    window.location.href = "../"; 
+  }
+});

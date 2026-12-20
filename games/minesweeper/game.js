@@ -152,11 +152,11 @@ function render() {
 restartBtn.addEventListener("click", init);
 
 exitBtn.addEventListener("click", () => {
-  window.location.href = "../../index.html";
+  window.location.href = "../";
 });
 
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") window.location.href = "../../index.html";
+  if (e.key === "Escape") window.location.href = "../";
 });
 
 init();
